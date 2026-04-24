@@ -1,0 +1,104 @@
+# Theory of Enigma Machine
+
+The Enigma machine uses **three rotors** to encrypt messages. Each time you press a key, the encryption changes — so typing the same letter twice gives different results.
+
+![Diagram of Enigma rotors](./images/rotor.jpg)
+
+## How a Single Keystroke Works
+
+When you press a letter (e.g., "H"), the signal passes through:
+
+```
+Keyboard → Rotor 1 → Rotor 2 → Rotor 3 → Reflector → Rotor 3 (back) → Rotor 2 (back) → Rotor 1 (back) → Lampboard
+```
+
+### Rotor Structure
+
+Each rotor has two sides:
+- **Left side**: letters A–Z **in order** (A, B, C, ... Z)
+- **Right side**: letters A–Z **in random order** (different for each rotor)
+
+| Rotor | Left side (input) | Right side (output) |
+|-------|-------------------|---------------------|
+| R1    | A B C ... Z       | e.g., K D G ... P   |
+| R2    | A B C ... Z       | e.g., T A F ... Q   |
+| R3    | A B C ... Z       | e.g., M X K ... R   |
+
+### Step-by-step example
+
+Let's encrypt "H" with rotors in order: R1 → R2 → R3
+
+1. **Press H** on keyboard
+2. **Rotor 1 (forward)**  
+   - H is found on R1's **left side** (position 7)  
+   - Output = letter at same position on R1's **right side**  
+   - Example output: **K**
+
+3. **Rotor 2 (forward)**  
+   - K is found on R2's **left side**  
+   - Output from R2's right side: **T**
+
+4. **Rotor 3 (forward)**  
+   - T is found on R3's **left side**  
+   - Output from R3's right side: **M**
+
+5. **Reflector** (correction here — not "another rotor" but a fixed mapping)  
+   - Reflector pairs letters (A↔Z, B↔Y, etc.)  
+   - Input M → output **N** (example)
+
+6. **Rotor 3 (backward)**  
+   - N is now found on R3's **right side** (reverse lookup)  
+   - Output from R3's left side: **F**
+
+7. **Rotor 2 (backward)**  
+   - F found on R2's right side → output from left side: **P**
+
+8. **Rotor 1 (backward)**  
+   - P found on R1's right side → output from left side: **C**
+
+9. **Lampboard lights up C**
+
+So **H → C** after encryption.
+
+## Rotor Stepping (Most Important Part!)
+
+After each keystroke, the **first rotor advances by one position** — like an odometer.
+
+```
+Position:  AAA → AAB → AAC ... AAZ → ABA → ABB ...
+```
+
+When R1 completes a full cycle (A to Z), it triggers R2 to advance one step.  
+When R2 completes a cycle, it triggers R3 to advance one step.
+
+This means:
+- Typing "hello" first time → `xlsejfs`
+- Typing "hello" again → `aksdie`
+
+**Same input, different output** because the rotors started at different positions.
+
+## Rotor Order Matters Greatly
+
+Changing the order of rotors (e.g., R2, R1, R3 instead of R1, R2, R3) completely changes the encryption:
+
+| Rotor order | "A" encrypts to |
+|-------------|----------------|
+| 1-2-3       | C              |
+| 2-1-3       | X              |
+| 3-2-1       | Q              |
+
+## Correction of Your Explanation
+
+| Your statement | Correction |
+|----------------|------------|
+| "Rotor gives random message" | Not random — deterministic but changes each step |
+| "Hello would become xlsejfs" | Correct — different each time |
+| "After 3 rotors we have another place with a-z vice versa" | That's the **reflector** — fixed wiring, not random |
+| "First R1 will go one each 26" | Correct — but R2 only moves when R1 completes 26 steps |
+
+## Summary
+
+Enigma is **not random** , it's a complex, rotating substitution cipher.  
+- Same letter encrypts differently each time you type it
+- Rotor order and starting positions act as the **key**
+- Without knowing rotor order and starting positions, decryption is extremely difficult
