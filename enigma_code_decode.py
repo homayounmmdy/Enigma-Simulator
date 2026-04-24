@@ -21,7 +21,7 @@ def enigma_one_char(c):
     return c1
 
     
-plain = 'tvtqjffugs'
+plain = 'hello world'
 cipher = ''
 state = 0
 
