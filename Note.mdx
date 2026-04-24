@@ -102,3 +102,44 @@ Enigma is **not random** , it's a complex, rotating substitution cipher.
 - Same letter encrypts differently each time you type it
 - Rotor order and starting positions act as the **key**
 - Without knowing rotor order and starting positions, decryption is extremely difficult
+
+Here's a **very short and clear** explanation for that section:
+
+
+## Paper of Day (Daily Key Sheet)
+
+Each day, every Enigma operator received a secret paper showing:
+
+```
+┌─────────────────────────────────┐
+│  DAY: JUNE 6, 1944              │
+│                                 │
+│  ROTOR ORDER:    3 → 1 → 2      │
+│                                 │
+│  ROTOR START:    A  K  L        │
+│                                 │
+│  RING SETTINGS:  16  9  4       │
+└─────────────────────────────────┘
+```
+
+### Why?
+
+- Without this paper, you don't know **which rotor goes where**
+- Swapping Rotor 1 with Rotor 3 changes encryption **completely**
+- Without the daily paper, intercepting one message doesn't help decode another
+
+### Example:
+
+| Rotor order | "A" encrypts to |
+|-------------|----------------|
+| 1-2-3       | C              |
+| 3-2-1       | Q              |
+| 2-3-1       | F              |
+
+**Same letter → totally different result** just by changing rotor order.
+
+### Bottom line:
+The daily paper ensures:
+1. All German units send/receive using **same settings**
+2. Enemy can't decrypt **without that day's paper**
+3. Even if you crack one day, tomorrow is **completely different**
