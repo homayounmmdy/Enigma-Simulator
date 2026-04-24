@@ -143,3 +143,50 @@ The daily paper ensures:
 1. All German units send/receive using **same settings**
 2. Enemy can't decrypt **without that day's paper**
 3. Even if you crack one day, tomorrow is **completely different**
+
+## The Writing Pattern (Known Plaintext Attack)
+
+German messages had **predictable patterns** — a huge weakness.
+
+### Common German message format:
+
+```
+START:  "WETTERBERICHT" (Weather report)
+        or
+        "OBERKOMMANDO DER WEHRMACHT" (High command)
+
+MIDDLE:  ... actual secret message ...
+
+END:    "HEIL HITLER"
+```
+
+### How British used this:
+
+```
+Step 1: Guess the message starts with "WETTERBERICHT"
+Step 2: Compare with encrypted text
+Step 3: If decryption produces "WETTERBERICHT", rotors are CORRECT
+Step 4: If not, try different rotor settings
+```
+
+This is called a **Known Plaintext Attack** — knowing part of the original message helps crack the whole thing.
+
+### WiFi Hacking Analogy:
+
+| Enigma | WiFi Hacking |
+|--------|---------------|
+| "HEIL HITLER" at end of message | `GET / HTTP/1.1` in web traffic |
+| Known German phrases | Known protocol headers |
+| Helps find correct rotor settings | Helps find correct encryption key |
+
+**Same principle:** If you know what the first packet *should* look like, you can verify you've cracked the encryption correctly.
+
+### Why this worked:
+
+```
+Without pattern:   Guess rotor settings → Random jibberish → No idea if correct
+With pattern:      Guess rotor settings → "HEIL HITLER" at end → CORRECT!
+```
+
+### Bottom line:
+Predictable writing + known structure = **huge security flaw** — for Enigma and WiFi alike.
